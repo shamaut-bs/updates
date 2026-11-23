@@ -1,24 +1,24 @@
 {
- "version": "0.2.16",
- "installer": "ShumaQC-Setup-0.2.16.exe",
+ "version": "0.2.17",
+ "installer": "ShumaQC-Setup-0.2.17.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.16/ShumaQC-Setup-0.2.16.exe.part01",
-   "sha256": "72d3f3c4649662fb11f38b6f2a51f9fe7db1c5b06b1343a0612763948177522b"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.17/ShumaQC-Setup-0.2.17.exe.part01",
+   "sha256": "91dd4152e52b336bb6c4a7c0e809061241b5de6c9ff52decc320bc1ff0d259fc"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.16/ShumaQC-Setup-0.2.16.exe.part02",
-   "sha256": "f9613c3742589000afcbba92750528dcc831cd9d6fc01d06502b83c642836225"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.17/ShumaQC-Setup-0.2.17.exe.part02",
+   "sha256": "fafab5e25e07b8201d49fc6c0a80fced60a9ba1e70386b0e4f5bb517b0fc4815"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.16/ShumaQC-Setup-0.2.16.exe.part03",
-   "sha256": "5d74fbdcdf929b40944c07eb789387dd3f9ad90ea221fc55dcc1be468379c848"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.17/ShumaQC-Setup-0.2.17.exe.part03",
+   "sha256": "8bf03effb5993d488b1749058290b27b3513ca16250433c7ffef0411b395a8c3"
   }
  ],
- "sha256": "5b4a7200174b60a8fc3394a5a233aa9303626fd2c8bbeeba78b2cf536cf01e64",
+ "sha256": "e151b9ad86bdb4bbc05536192b0036f8419b1d47e1bdeefe37414fd1ca0145fc",
  "targets": [
   "*"
  ],
- "notes": "תיקון חמור: תיק לא יכול יותר לקבל את עמודי התיק שנבדק לפניו, וממצא שמצטט עמוד שלא קיים בתיק נפסל. ערך מחוזה בכתב יד מסומן לוידוא. דירה אחת לא מושווית לשטח של קומה שלמה בהיתר. משוב זהה נשלח פעם אחת",
- "published": "2026-11-16 10:10"
+ "notes": "בדיקה שנכשלה או שתוצאתה נמחקה נבדקת שוב (עד 3 פעמים), ומחשב שמפתח הגישה שלו נדחה משחרר את התיק למחשב אחר. קובץ שלא ניתן לקריאה כבר לא מפיל את הבדיקה, והדוח מציין אותו. משוב נשמר בלוח פעם אחת. טופס 4 שלא מוזכר בטיוטה אינו שגיאה. היתר של הבניין לא מיוחס לדירה בלי זיהוי שלה. סילוק הלוואה = נכס קיים. מספר חדרים במצב המקורי אינו סתירה. חוזה שכירות שהוארך לא נדרש בטיוטה; ת.ז. עם אפס בהתחלה זהה, וספרת ביקורת מראה איזה מספר תקין",
+ "published": "2026-11-23 11:37"
 }
