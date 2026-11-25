@@ -1,24 +1,24 @@
 {
- "version": "0.2.17",
- "installer": "ShumaQC-Setup-0.2.17.exe",
+ "version": "0.2.18",
+ "installer": "ShumaQC-Setup-0.2.18.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.17/ShumaQC-Setup-0.2.17.exe.part01",
-   "sha256": "91dd4152e52b336bb6c4a7c0e809061241b5de6c9ff52decc320bc1ff0d259fc"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.18/ShumaQC-Setup-0.2.18.exe.part01",
+   "sha256": "e88467416f9d18efde61a2974e6822c2092f942ed91ea2713063de20f36db1d4"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.17/ShumaQC-Setup-0.2.17.exe.part02",
-   "sha256": "fafab5e25e07b8201d49fc6c0a80fced60a9ba1e70386b0e4f5bb517b0fc4815"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.18/ShumaQC-Setup-0.2.18.exe.part02",
+   "sha256": "0372325a9454425c7bbeacb8e23e2063195b66158840e80924f83b1cce8735f2"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.17/ShumaQC-Setup-0.2.17.exe.part03",
-   "sha256": "8bf03effb5993d488b1749058290b27b3513ca16250433c7ffef0411b395a8c3"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.18/ShumaQC-Setup-0.2.18.exe.part03",
+   "sha256": "4cd1d2f6af751edb8b4f45c6951f8243d2b521cf7eceef6afb8efab48c6232e1"
   }
  ],
- "sha256": "e151b9ad86bdb4bbc05536192b0036f8419b1d47e1bdeefe37414fd1ca0145fc",
+ "sha256": "fa2f64c9707e61ac50de8080e6cd51fce157121cc6b5297b17311b7cf78c710b",
  "targets": [
   "*"
  ],
- "notes": "בדיקה שנכשלה או שתוצאתה נמחקה נבדקת שוב (עד 3 פעמים), ומחשב שמפתח הגישה שלו נדחה משחרר את התיק למחשב אחר. קובץ שלא ניתן לקריאה כבר לא מפיל את הבדיקה, והדוח מציין אותו. משוב נשמר בלוח פעם אחת. טופס 4 שלא מוזכר בטיוטה אינו שגיאה. היתר של הבניין לא מיוחס לדירה בלי זיהוי שלה. סילוק הלוואה = נכס קיים. מספר חדרים במצב המקורי אינו סתירה. חוזה שכירות שהוארך לא נדרש בטיוטה; ת.ז. עם אפס בהתחלה זהה, וספרת ביקורת מראה איזה מספר תקין",
- "published": "2026-11-23 11:37"
+ "notes": "מרפסת גג וחצר אינן חריגה, ומרפסת תלויה לא מושווית לשטח הבנוי. מגרש שמופיע בין כמה מגרשים בהיתר נחשב התאמה. משכנתאות על כל החלקה מסומנות לבדיקה ולא כשגיאה. תאריך בשם קובץ תמונה אינו תאריך הצילום. חדר המגורים נספר כחדר. כל משוב נשלח עם מועד הבדיקה והגרסה שבדקה",
+ "published": "2026-11-25 13:36"
 }
