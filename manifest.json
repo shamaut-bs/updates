@@ -1,24 +1,24 @@
 {
- "version": "0.2.18",
- "installer": "ShumaQC-Setup-0.2.18.exe",
+ "version": "0.2.19",
+ "installer": "ShumaQC-Setup-0.2.19.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.18/ShumaQC-Setup-0.2.18.exe.part01",
-   "sha256": "e88467416f9d18efde61a2974e6822c2092f942ed91ea2713063de20f36db1d4"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.19/ShumaQC-Setup-0.2.19.exe.part01",
+   "sha256": "12e88c90414835306749bcc032f08767014c03fdba6e4be21bbc5d592bf5a5ab"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.18/ShumaQC-Setup-0.2.18.exe.part02",
-   "sha256": "0372325a9454425c7bbeacb8e23e2063195b66158840e80924f83b1cce8735f2"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.19/ShumaQC-Setup-0.2.19.exe.part02",
+   "sha256": "d90f72781dcb27f3e516a67a600a63f297afc6c888b4ab9a42b531dbe0f69c31"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.18/ShumaQC-Setup-0.2.18.exe.part03",
-   "sha256": "4cd1d2f6af751edb8b4f45c6951f8243d2b521cf7eceef6afb8efab48c6232e1"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.19/ShumaQC-Setup-0.2.19.exe.part03",
+   "sha256": "1434d66bf6e551792ae477cce6b443bf0b41935410f283f8fc051b7cd615c3d3"
   }
  ],
- "sha256": "fa2f64c9707e61ac50de8080e6cd51fce157121cc6b5297b17311b7cf78c710b",
+ "sha256": "277e438da6d59a91e00f11794360991c0b9c18d73fa27f8a7c647519c949f095",
  "targets": [
   "*"
  ],
- "notes": "מרפסת גג וחצר אינן חריגה, ומרפסת תלויה לא מושווית לשטח הבנוי. מגרש שמופיע בין כמה מגרשים בהיתר נחשב התאמה. משכנתאות על כל החלקה מסומנות לבדיקה ולא כשגיאה. תאריך בשם קובץ תמונה אינו תאריך הצילום. חדר המגורים נספר כחדר. כל משוב נשלח עם מועד הבדיקה והגרסה שבדקה",
- "published": "2026-11-25 13:36"
+ "notes": "בדיקת תכניות באתר מינהל התכנון: בסוף כל בדיקה מספרי התכניות נשלחים לבדיקה, והתשובה נוספת לדוח כטבלה וכממצא לבדיקה. חוזה מתוקן או מעודכן מחליף את המקורי, וחוזה ליזרוק לא נבדק. שנה בכתב יד שסותרת את תאריך החתימה אינה ממצא. מספר דירה בצורת בניין-דירה, ודירה שהטיוטה מסבירה. לווה שני שמופיע בהפניה בלי ת.ז. שטח מתוכנית הבקשה לא מושווה לטבלת ההיתר. פער ברוטו עד 3% במדידה מקורבת. תתי חלקות מול דירות",
+ "published": "2026-12-02 10:04"
 }
