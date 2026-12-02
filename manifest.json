@@ -1,24 +1,24 @@
 {
- "version": "0.2.20",
- "installer": "ShumaQC-Setup-0.2.20.exe",
+ "version": "0.2.21",
+ "installer": "ShumaQC-Setup-0.2.21.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.20/ShumaQC-Setup-0.2.20.exe.part01",
-   "sha256": "45f4510126069274481018659d85a40aee8931042788c510f7175fb8d697b98d"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.21/ShumaQC-Setup-0.2.21.exe.part01",
+   "sha256": "571513fc5c705c636c8b76e86dd666b13e23c60f434caafba656ac47d48d2a28"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.20/ShumaQC-Setup-0.2.20.exe.part02",
-   "sha256": "4c0e8635f1d8fbf33e6654e53887db138466b6cdde857b71bfbf5454d799e76e"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.21/ShumaQC-Setup-0.2.21.exe.part02",
+   "sha256": "022e71d4e483cfcdea8a966692640011f92584f1fb85c84c90897fcd3c608070"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.20/ShumaQC-Setup-0.2.20.exe.part03",
-   "sha256": "0738d36fad19e836452542f4558781d719951c4779a4a4a44c91b1cf114707bf"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.21/ShumaQC-Setup-0.2.21.exe.part03",
+   "sha256": "1fc0585276f17bca51e5f903f5edf7cf73fcda707c31449216d489ac32cd257c"
   }
  ],
- "sha256": "dc487a5984e27f10bbaaeb5bdcfde66b70bf0725db1b80a240fd16fed76c5e2f",
+ "sha256": "a25900ebaf1f5e2d97d7dcb8de5ca1d646cd04146a8d624fdee531f29d7a9aac",
  "targets": [
   "*"
  ],
- "notes": "כשנה בגיל הבניין אינו טקסט חסר. כל ארבעת הכיוונים - הערה בלבד. חלוקה פנימית חדשה באותו שטח אינה סתירה להיתר. דעה שונה של שמאי קודם אינה ממצא. מס שבח 0 בשומה לרוכש תקין. הסכם מכר ותשריט בית משותף מזוהים, ות.ז. הלווה נבדקת גם מול הסכם המכר. ת.ז. בכתב יד שנקראה שגוי לא מדווחת. תשריט הבית המשותף מושווה לתוכנית ההיתר. תאריך דוח מוקדם בשנה - כנראה טעות בשנה",
- "published": "2026-12-02 18:09"
+ "notes": "בדיקת תכניות באתרי התכנון לפי השיטה החדשה: כל התכניות שחלות על החלקה כולל הכלליות של העיר, ייעוד, זכויות ופער בחלקה מול הטיוטה. טבלאות חדשות בדוח. המחשב הבודק מתעדכן מעצמו ושולח הודעות למשרד",
+ "published": "2026-12-02 22:57"
 }
