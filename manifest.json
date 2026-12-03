@@ -1,24 +1,24 @@
 {
- "version": "0.2.25",
- "installer": "ShumaQC-Setup-0.2.25.exe",
+ "version": "0.2.26",
+ "installer": "ShumaQC-Setup-0.2.26.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.25/ShumaQC-Setup-0.2.25.exe.part01",
-   "sha256": "e61181a867522ee9f71a6343a7bd64a22c045b67967c60f82f2b5a55606e21dd"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.26/ShumaQC-Setup-0.2.26.exe.part01",
+   "sha256": "ef7acf528b7e4bf79262f9b7f346acd955e3e4f76e83e3a3ab669707ea6a8096"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.25/ShumaQC-Setup-0.2.25.exe.part02",
-   "sha256": "c0c520873d53f0a510b6989c8ae0158c372e7d6cfc17f85cd87cbef8fee91c2a"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.26/ShumaQC-Setup-0.2.26.exe.part02",
+   "sha256": "cad8db40940e2838aa9880ab89ab4444578fede761f3f52f28fff38234c2b5a5"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.25/ShumaQC-Setup-0.2.25.exe.part03",
-   "sha256": "f4e2770ee627e3b13dac2cd6939496bc1065381d4a417587144d7e0e975153d1"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.26/ShumaQC-Setup-0.2.26.exe.part03",
+   "sha256": "679ef1ac9f0269876ef5a3bda92c44aeb86fe1822dfd7b6bc4e4903042457a50"
   }
  ],
- "sha256": "6ac8337a45e45485b4c04e67dba21a7d4a279d2750beb41a82645f94d6767fe3",
+ "sha256": "8c034209f772d9e19fc7fe5122e767f8e7f8fc097ffd35b1275b39058159b85d",
  "targets": [
   "*"
  ],
- "notes": "מאגר השמאויות רץ בתוך הכלי במחשב הבודק: פעם ביום אחרי 08:00 ובפקודה מלוח הבקרה, ומדווח למשרד בעצמו",
- "published": "2026-12-03 10:04"
+ "notes": "בדיקת תכניות רק בשמאות מורחבת, מפורטת או תקן 19. מאגר השמאויות: קריאה חוזרת של שמאויות שלא נקראו ודיווח הסיבה.",
+ "published": "2026-12-03 13:07"
 }
