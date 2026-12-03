@@ -1,24 +1,24 @@
 {
- "version": "0.2.21",
- "installer": "ShumaQC-Setup-0.2.21.exe",
+ "version": "0.2.22",
+ "installer": "ShumaQC-Setup-0.2.22.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.21/ShumaQC-Setup-0.2.21.exe.part01",
-   "sha256": "571513fc5c705c636c8b76e86dd666b13e23c60f434caafba656ac47d48d2a28"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.22/ShumaQC-Setup-0.2.22.exe.part01",
+   "sha256": "d05c187fa2266da9f7e6bfc6112cb0adc37751dca07a56e0dfc2cd8415b34976"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.21/ShumaQC-Setup-0.2.21.exe.part02",
-   "sha256": "022e71d4e483cfcdea8a966692640011f92584f1fb85c84c90897fcd3c608070"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.22/ShumaQC-Setup-0.2.22.exe.part02",
+   "sha256": "03415ae221651cd7c5aeb3855926206fffdec617690dcf57480e5ece8f171160"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.21/ShumaQC-Setup-0.2.21.exe.part03",
-   "sha256": "1fc0585276f17bca51e5f903f5edf7cf73fcda707c31449216d489ac32cd257c"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.22/ShumaQC-Setup-0.2.22.exe.part03",
+   "sha256": "b5b00d59d5a4d9a6bf4c4f66596b35f147a72ed01563b2a9b16c52eb46612610"
   }
  ],
- "sha256": "a25900ebaf1f5e2d97d7dcb8de5ca1d646cd04146a8d624fdee531f29d7a9aac",
+ "sha256": "adb7f356d23181ef6b181c13c106838f49941d769b6f200b118365f54291961a",
  "targets": [
   "*"
  ],
- "notes": "בדיקת תכניות באתרי התכנון לפי השיטה החדשה: כל התכניות שחלות על החלקה כולל הכלליות של העיר, ייעוד, זכויות ופער בחלקה מול הטיוטה. טבלאות חדשות בדוח. המחשב הבודק מתעדכן מעצמו ושולח הודעות למשרד",
- "published": "2026-12-02 22:57"
+ "notes": "שמאויות קודמות של המשרד בדוח: אותה דירה ואותו בניין, ממצא לבדיקה כשהשווי רחוק משמאות קודמת של אותה דירה. קישור לעסקאות בחלקה באתר הנדל״ן הממשלתי. המחשב הבודק מעדכן את מאגר השמאויות",
+ "published": "2026-12-03 02:29"
 }
