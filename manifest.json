@@ -1,24 +1,24 @@
 {
- "version": "0.2.23",
- "installer": "ShumaQC-Setup-0.2.23.exe",
+ "version": "0.2.24",
+ "installer": "ShumaQC-Setup-0.2.24.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.23/ShumaQC-Setup-0.2.23.exe.part01",
-   "sha256": "959b9b315e2f79455e307a0b91a78f4ff7e1bfb08c94aea1cb1e61f2fa338f73"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.24/ShumaQC-Setup-0.2.24.exe.part01",
+   "sha256": "bcdfd121e0289687a88af282a83199495134949558a18484032839ef8322b095"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.23/ShumaQC-Setup-0.2.23.exe.part02",
-   "sha256": "456287e94c4c169f894936cdf4afd0a647a681d055a31591a2ebedd1e80e0e09"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.24/ShumaQC-Setup-0.2.24.exe.part02",
+   "sha256": "bba48c2377cf714a41cdb1e375509f2cef984a36b53b3951bdc7d85ea32efb39"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.23/ShumaQC-Setup-0.2.23.exe.part03",
-   "sha256": "c2331c99a50ead12220560edff7e23c5b2e265bf5cbda839cfbd7befc2a17476"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.24/ShumaQC-Setup-0.2.24.exe.part03",
+   "sha256": "83a610fb8b729126786749a8c7c68db9e094fd8115e2b79fc40a36dea8ae280a"
   }
  ],
- "sha256": "5cf7a43df9d3f8cd648f6e226a655c3dbe27d165a8448a9582be7b35764428ba",
+ "sha256": "63ff863809272ec4bd619edc11d12056fd2b05d54e3a6be8cb85f8f88dabf7e2",
  "targets": [
   "*"
  ],
- "notes": "מאגר השמאויות: התאמת תיקיות גם כשהעמודה כתובה כנתיב מלא או כקישור, ובלי תלות במירכאות",
- "published": "2026-12-03 03:17"
+ "notes": "מאגר השמאויות: הסריקה הראשונה קוראת את כל השמאויות החסרות בריצה אחת",
+ "published": "2026-12-03 04:02"
 }
