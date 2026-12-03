@@ -1,24 +1,24 @@
 {
- "version": "0.2.22",
- "installer": "ShumaQC-Setup-0.2.22.exe",
+ "version": "0.2.23",
+ "installer": "ShumaQC-Setup-0.2.23.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.22/ShumaQC-Setup-0.2.22.exe.part01",
-   "sha256": "d05c187fa2266da9f7e6bfc6112cb0adc37751dca07a56e0dfc2cd8415b34976"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.23/ShumaQC-Setup-0.2.23.exe.part01",
+   "sha256": "959b9b315e2f79455e307a0b91a78f4ff7e1bfb08c94aea1cb1e61f2fa338f73"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.22/ShumaQC-Setup-0.2.22.exe.part02",
-   "sha256": "03415ae221651cd7c5aeb3855926206fffdec617690dcf57480e5ece8f171160"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.23/ShumaQC-Setup-0.2.23.exe.part02",
+   "sha256": "456287e94c4c169f894936cdf4afd0a647a681d055a31591a2ebedd1e80e0e09"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.22/ShumaQC-Setup-0.2.22.exe.part03",
-   "sha256": "b5b00d59d5a4d9a6bf4c4f66596b35f147a72ed01563b2a9b16c52eb46612610"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.23/ShumaQC-Setup-0.2.23.exe.part03",
+   "sha256": "c2331c99a50ead12220560edff7e23c5b2e265bf5cbda839cfbd7befc2a17476"
   }
  ],
- "sha256": "adb7f356d23181ef6b181c13c106838f49941d769b6f200b118365f54291961a",
+ "sha256": "5cf7a43df9d3f8cd648f6e226a655c3dbe27d165a8448a9582be7b35764428ba",
  "targets": [
   "*"
  ],
- "notes": "שמאויות קודמות של המשרד בדוח: אותה דירה ואותו בניין, ממצא לבדיקה כשהשווי רחוק משמאות קודמת של אותה דירה. קישור לעסקאות בחלקה באתר הנדל״ן הממשלתי. המחשב הבודק מעדכן את מאגר השמאויות",
- "published": "2026-12-03 02:29"
+ "notes": "מאגר השמאויות: התאמת תיקיות גם כשהעמודה כתובה כנתיב מלא או כקישור, ובלי תלות במירכאות",
+ "published": "2026-12-03 03:17"
 }
