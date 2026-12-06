@@ -1,24 +1,24 @@
 {
- "version": "0.2.26",
- "installer": "ShumaQC-Setup-0.2.26.exe",
+ "version": "0.2.27",
+ "installer": "ShumaQC-Setup-0.2.27.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.26/ShumaQC-Setup-0.2.26.exe.part01",
-   "sha256": "ef7acf528b7e4bf79262f9b7f346acd955e3e4f76e83e3a3ab669707ea6a8096"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.27/ShumaQC-Setup-0.2.27.exe.part01",
+   "sha256": "e6e3510bf7b0fa43ae5c992823c14577eeb03724f29de25df24118b6c7f82cb2"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.26/ShumaQC-Setup-0.2.26.exe.part02",
-   "sha256": "cad8db40940e2838aa9880ab89ab4444578fede761f3f52f28fff38234c2b5a5"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.27/ShumaQC-Setup-0.2.27.exe.part02",
+   "sha256": "853b1ebdee7b06b81917e90acaa680b2ce4b4afe6c0ef79edfe26aaad33b114d"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.26/ShumaQC-Setup-0.2.26.exe.part03",
-   "sha256": "679ef1ac9f0269876ef5a3bda92c44aeb86fe1822dfd7b6bc4e4903042457a50"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.27/ShumaQC-Setup-0.2.27.exe.part03",
+   "sha256": "af05f39f95a8b28ffa19e5fa305b54de2561206c5477e893e67eeda0bf98ba93"
   }
  ],
- "sha256": "8c034209f772d9e19fc7fe5122e767f8e7f8fc097ffd35b1275b39058159b85d",
+ "sha256": "19caa950b49ae61dc2fcf04008031f5a10b26b2d7518e936844f9db63ede395a",
  "targets": [
   "*"
  ],
- "notes": "בדיקת תכניות רק בשמאות מורחבת, מפורטת או תקן 19. מאגר השמאויות: קריאה חוזרת של שמאויות שלא נקראו ודיווח הסיבה.",
- "published": "2026-12-03 13:07"
+ "notes": "בודק התכניות: מותר להוריד מסמכים שעוזרים למצוא זכויות (ומוחק אחרי הקריאה); בדוח מופיע העמוד במסמך ליד כל זכות.",
+ "published": "2026-12-06 10:34"
 }
