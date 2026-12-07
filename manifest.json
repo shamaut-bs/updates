@@ -1,24 +1,24 @@
 {
- "version": "0.2.28",
- "installer": "ShumaQC-Setup-0.2.28.exe",
+ "version": "0.2.29",
+ "installer": "ShumaQC-Setup-0.2.29.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.28/ShumaQC-Setup-0.2.28.exe.part01",
-   "sha256": "4cb14dfa83135fc85d3842ca70674f643b4c600998de7687de924ffce0ed528c"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.29/ShumaQC-Setup-0.2.29.exe.part01",
+   "sha256": "f694ab04ea9c05c0233e43ea446d718d96b593d14df2ac65414bb529e5834807"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.28/ShumaQC-Setup-0.2.28.exe.part02",
-   "sha256": "982195bc4955468f6c516bc4872c8370a2a1c885cb609d53a04abfda69bb0c11"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.29/ShumaQC-Setup-0.2.29.exe.part02",
+   "sha256": "082d20c776db89b11b75efda79f94a39f1c5d22857fa1ce4be0f421528ad4b67"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.28/ShumaQC-Setup-0.2.28.exe.part03",
-   "sha256": "49335d9c06abac3ad75d5f081ea1bfa01618cb477e3afaf16369da7025b8ad84"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.29/ShumaQC-Setup-0.2.29.exe.part03",
+   "sha256": "01ef927683bfb77ad2939dc6ebb6aeb04da3bc6b9a7b2c5093cc8040ba16c127"
   }
  ],
- "sha256": "a318986adc92eee90c177febceb6190b23160d363479f8129f8b3ac283587e56",
+ "sha256": "5fd2b4dfae4e48535648c5e9bba7d2203bca29496ac400378108b1fec6ce0a3f",
  "targets": [
   "*"
  ],
- "notes": "מאגר השמאויות: קובץ שלא יורד מהדרופבוקס תוך שתי דקות מדולג ונקרא שוב בהרצה הבאה; שמירה כל 25 קבצים; הודעה כשהקריאה מתחילה ועצירה כשהדרופבוקס תקוע.",
- "published": "2026-12-06 14:06"
+ "notes": "שמאויות קודמות של המשרד בנכס מופיעות עכשיו בראש הדוח, במסגרת כחולה בולטת (רק כשנמצאו).",
+ "published": "2026-12-07 11:54"
 }
