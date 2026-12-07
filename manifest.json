@@ -1,24 +1,24 @@
 {
- "version": "0.2.30",
- "installer": "ShumaQC-Setup-0.2.30.exe",
+ "version": "0.2.31",
+ "installer": "ShumaQC-Setup-0.2.31.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.30/ShumaQC-Setup-0.2.30.exe.part01",
-   "sha256": "6d7467af567331be582b1e09ce73786a9ca516c4053c44946d81cf1c5cfcee9b"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.31/ShumaQC-Setup-0.2.31.exe.part01",
+   "sha256": "e231595f728b1b2ec673bb6b8b4640fcfe6bdcc980da6d7c8bc5b1e7a41bb3e2"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.30/ShumaQC-Setup-0.2.30.exe.part02",
-   "sha256": "a0cf6a35dcda92a08eb965b7269283ce657ffc88544b05fba5383e4a17df3411"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.31/ShumaQC-Setup-0.2.31.exe.part02",
+   "sha256": "054040442bd89bc2e353fb5af5826b70907a9cd06e83ce42548f29813f125191"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.30/ShumaQC-Setup-0.2.30.exe.part03",
-   "sha256": "feacc763867c650e9fa98323f23803d152081cf4b80910147f559304801c1993"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.31/ShumaQC-Setup-0.2.31.exe.part03",
+   "sha256": "66861f1a91d4c142b42d39dce69287f0dd8a4b80e509fc6d5e9be7fdb7b1f1a6"
   }
  ],
- "sha256": "5c390ad97f4e085cfc8d1ccbb74bae2272e1f9420f2177c8ec1122f0afd6209d",
+ "sha256": "24c317be865584da295b4bbba9262ae586e8d6da8858f5bf0d9c7f6e3861ee33",
  "targets": [
   "*"
  ],
- "notes": "מאגר השמאויות: קבצי שמאות בשם של 7 ספרות מזוהים; תאריכים הפוכים מתוקנים בהעלאה ללוח; ספירת תיקיות ברורה. בדיקת תכניות: כשאין חלקה בטיוטה נלקחת מהנסח.",
- "published": "2026-12-07 13:34"
+ "notes": "בדיקת תכניות: תיבת סיכום «מה חל על הנכס»; תכניות כלל־עירוניות מקופלות. שמאויות קודמות: כתובת, בנק, מטרה, שווי נוכחי ובגמר, שטח וחדרים.",
+ "published": "2026-12-07 13:56"
 }
