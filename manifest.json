@@ -1,24 +1,24 @@
 {
- "version": "0.2.29",
- "installer": "ShumaQC-Setup-0.2.29.exe",
+ "version": "0.2.30",
+ "installer": "ShumaQC-Setup-0.2.30.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.29/ShumaQC-Setup-0.2.29.exe.part01",
-   "sha256": "f694ab04ea9c05c0233e43ea446d718d96b593d14df2ac65414bb529e5834807"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.30/ShumaQC-Setup-0.2.30.exe.part01",
+   "sha256": "6d7467af567331be582b1e09ce73786a9ca516c4053c44946d81cf1c5cfcee9b"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.29/ShumaQC-Setup-0.2.29.exe.part02",
-   "sha256": "082d20c776db89b11b75efda79f94a39f1c5d22857fa1ce4be0f421528ad4b67"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.30/ShumaQC-Setup-0.2.30.exe.part02",
+   "sha256": "a0cf6a35dcda92a08eb965b7269283ce657ffc88544b05fba5383e4a17df3411"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.29/ShumaQC-Setup-0.2.29.exe.part03",
-   "sha256": "01ef927683bfb77ad2939dc6ebb6aeb04da3bc6b9a7b2c5093cc8040ba16c127"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.30/ShumaQC-Setup-0.2.30.exe.part03",
+   "sha256": "feacc763867c650e9fa98323f23803d152081cf4b80910147f559304801c1993"
   }
  ],
- "sha256": "5fd2b4dfae4e48535648c5e9bba7d2203bca29496ac400378108b1fec6ce0a3f",
+ "sha256": "5c390ad97f4e085cfc8d1ccbb74bae2272e1f9420f2177c8ec1122f0afd6209d",
  "targets": [
   "*"
  ],
- "notes": "שמאויות קודמות של המשרד בנכס מופיעות עכשיו בראש הדוח, במסגרת כחולה בולטת (רק כשנמצאו).",
- "published": "2026-12-07 11:54"
+ "notes": "מאגר השמאויות: קבצי שמאות בשם של 7 ספרות מזוהים; תאריכים הפוכים מתוקנים בהעלאה ללוח; ספירת תיקיות ברורה. בדיקת תכניות: כשאין חלקה בטיוטה נלקחת מהנסח.",
+ "published": "2026-12-07 13:34"
 }
