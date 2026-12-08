@@ -1,24 +1,24 @@
 {
- "version": "0.2.32",
- "installer": "ShumaQC-Setup-0.2.32.exe",
+ "version": "0.2.33",
+ "installer": "ShumaQC-Setup-0.2.33.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.32/ShumaQC-Setup-0.2.32.exe.part01",
-   "sha256": "1a0069383bb4d59198bc8772fc388aa7dbe14fbe7de66c94984ac5c6f5c085c3"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.33/ShumaQC-Setup-0.2.33.exe.part01",
+   "sha256": "7940116d636e9090ed31d1832862ca01b012eec3608f3f818aa1443bd5eca72c"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.32/ShumaQC-Setup-0.2.32.exe.part02",
-   "sha256": "37ab5905d7cdecf9fe9dcf9cedacf280313a07fd3deb215e11df161b8a136c5c"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.33/ShumaQC-Setup-0.2.33.exe.part02",
+   "sha256": "eae5e7c4bc5a383c250643ac99710d66ebccb3a4488a325f61ea08df6114a9ed"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.32/ShumaQC-Setup-0.2.32.exe.part03",
-   "sha256": "27ede9a7dbcf7cf020c0595cee6aa8b648cd6234364ad4d4163b8fb7e784f031"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.33/ShumaQC-Setup-0.2.33.exe.part03",
+   "sha256": "4ca55589b934a147f8928818c16cba29c31b0d89183c94e21c3952fcacce149d"
   }
  ],
- "sha256": "e21d41ca2097339fbf5ec9a78e9cf07ee263a6a15ca750a60349764773716faf",
+ "sha256": "93b16912171c483d88fc9cd57c6c40dbb8d6c047458da9b7d073fe24f5b0b6d0",
  "targets": [
   "*"
  ],
- "notes": "מאגר השמאויות: מיזוג השלמות ותיקונים מהביקורת של המחשב הבודק (תאים ריקים; תיקון רק עם מקור, והקודם נשמר בגיליון «תיקונים»); עמודת «חדרים בגמר»; שטח לפי מדידה, אחרת היתר, אחרת רשום.",
- "published": "2026-12-07 14:26"
+ "notes": "שמאויות קודמות: תמיד חמש - הדירה הנוכחית ראשונה ומודגשת, ואחריה הבניין, הרחוב והגוש; שמירת המאגר כשהקובץ פתוח באקסל - ניסיון חוזר והודעה ברורה; סיכום התכניות בלי חיתוך; עיגול בסכום שטחי ההיתר; שווי מול שומה קודמת שנעשתה לפני גמר העבודות.",
+ "published": "2026-12-08 12:18"
 }
