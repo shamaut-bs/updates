@@ -1,24 +1,24 @@
 {
- "version": "0.2.33",
- "installer": "ShumaQC-Setup-0.2.33.exe",
+ "version": "0.2.34",
+ "installer": "ShumaQC-Setup-0.2.34.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.33/ShumaQC-Setup-0.2.33.exe.part01",
-   "sha256": "7940116d636e9090ed31d1832862ca01b012eec3608f3f818aa1443bd5eca72c"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.34/ShumaQC-Setup-0.2.34.exe.part01",
+   "sha256": "154a93967af10cf4440da74dee19de152002add6d18ec3e1287c11737120ca49"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.33/ShumaQC-Setup-0.2.33.exe.part02",
-   "sha256": "eae5e7c4bc5a383c250643ac99710d66ebccb3a4488a325f61ea08df6114a9ed"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.34/ShumaQC-Setup-0.2.34.exe.part02",
+   "sha256": "d2ebc1210488975a5d2104c5336bf56794668cdd8a98103ab4099d9c74a2bec1"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.33/ShumaQC-Setup-0.2.33.exe.part03",
-   "sha256": "4ca55589b934a147f8928818c16cba29c31b0d89183c94e21c3952fcacce149d"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.34/ShumaQC-Setup-0.2.34.exe.part03",
+   "sha256": "4d3b988cc6afb65750c15537ec54719df5ec6af55729ef3a776b1b3efb8b1c3c"
   }
  ],
- "sha256": "93b16912171c483d88fc9cd57c6c40dbb8d6c047458da9b7d073fe24f5b0b6d0",
+ "sha256": "ed891e5976d9061cddf7a212b03999ebf80c24229960965041776fc1b4019d92",
  "targets": [
   "*"
  ],
- "notes": "שמאויות קודמות: תמיד חמש - הדירה הנוכחית ראשונה ומודגשת, ואחריה הבניין, הרחוב והגוש; שמירת המאגר כשהקובץ פתוח באקסל - ניסיון חוזר והודעה ברורה; סיכום התכניות בלי חיתוך; עיגול בסכום שטחי ההיתר; שווי מול שומה קודמת שנעשתה לפני גמר העבודות.",
- "published": "2026-12-08 12:18"
+ "notes": "סיכום התכניות בטבלה אחת - שורה לכל תכנית: ייעוד, מגרש, זכויות עיקריות ומה זה אומר לדירה; תכנית שמתאימה לסוג הדירה (גג, קרקע) מסומנת, ותכנית שלא נוגעת לדירה באפור עם הסבר; תזכורת להצעת מחיר כשיש חריגות בנייה וההלוואה לשיפוצים.",
+ "published": "2026-12-09 11:50"
 }
