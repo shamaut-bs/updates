@@ -1,9 +1,9 @@
 {
- "version": "0.2.34",
+ "version": "0.2.35",
  "files": [
   {
    "name": "plan-worker.ps1",
-   "sha256": "6a9510d3de063278dbd1ce04d656ed23e6c2933bef096cc6eac30220348353cd"
+   "sha256": "a3de8886f0f1f515793cf7d079cdd82c8de43a0ff0bcef43298233f58fa46de0"
   },
   {
    "name": "task.md",
