@@ -1,24 +1,24 @@
 {
- "version": "0.2.37",
- "installer": "ShumaQC-Setup-0.2.37.exe",
+ "version": "0.2.38",
+ "installer": "ShumaQC-Setup-0.2.38.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.37/ShumaQC-Setup-0.2.37.exe.part01",
-   "sha256": "e240cebf6ce12fe076c2eea887a623ea1aef4d0358eedb7e2ff59a6c8a4dad40"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.38/ShumaQC-Setup-0.2.38.exe.part01",
+   "sha256": "f811e779a9fca4ad269231cf2044e8d9fe58af48d628dbf259efd9b5546c7613"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.37/ShumaQC-Setup-0.2.37.exe.part02",
-   "sha256": "3bc5883ea58b426185a37d6d8ce1cff3f0063ee8c4b8c17250051750bb00b9f6"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.38/ShumaQC-Setup-0.2.38.exe.part02",
+   "sha256": "c195a882a251c595acfc22c7c8e6a2164cc8d86f9ac82e07d4dae9786789ddf8"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.37/ShumaQC-Setup-0.2.37.exe.part03",
-   "sha256": "4368af644c62657a4d017252c2c45e45090fb7482e5aefe1ddfa4e97cd32a6e3"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.38/ShumaQC-Setup-0.2.38.exe.part03",
+   "sha256": "6365c800daa1e7d67c4c557c0417a254b3123f9a9f4d94e3ad27b86619ada3de"
   }
  ],
- "sha256": "a1381d584c6a40ec492c98cbc2ed41a24d23ca2a872a2454d65a730250b0c66f",
+ "sha256": "3c845e6280f17a964b06b10a8f29c0bf8ee3f63ac29209c2c623e7bdd77770f2",
  "targets": [
   "*"
  ],
- "notes": "במחשב בודק התכניות: התוכנה שומרת שקלוד רץ בשעות העבודה, פותחת אותו מחדש אם נסגר, ומודיעה למשרד אם הבדיקות עומדות.",
- "published": "2026-12-10 16:35"
+ "notes": "מאגר השמאויות: מספר שמאות שהביקורת מילאה כבר לא נדרס בניחוש לפי תאריך, ושתי עמודות השווי בגמר מאוחדות לאחת.",
+ "published": "2026-12-10 20:56"
 }
