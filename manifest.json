@@ -1,24 +1,24 @@
 {
- "version": "0.2.36",
- "installer": "ShumaQC-Setup-0.2.36.exe",
+ "version": "0.2.37",
+ "installer": "ShumaQC-Setup-0.2.37.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.36/ShumaQC-Setup-0.2.36.exe.part01",
-   "sha256": "267f37401aa20c99e020ba75a676f4779347d0005d1eb2cfa6a6019dfe39db16"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.37/ShumaQC-Setup-0.2.37.exe.part01",
+   "sha256": "e240cebf6ce12fe076c2eea887a623ea1aef4d0358eedb7e2ff59a6c8a4dad40"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.36/ShumaQC-Setup-0.2.36.exe.part02",
-   "sha256": "4b45aec2f2f101676c0ffafc5f694a1fe7d01881a7a4046f09a8ca81beaedf25"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.37/ShumaQC-Setup-0.2.37.exe.part02",
+   "sha256": "3bc5883ea58b426185a37d6d8ce1cff3f0063ee8c4b8c17250051750bb00b9f6"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.36/ShumaQC-Setup-0.2.36.exe.part03",
-   "sha256": "89cfe8b6590563252d4d3f22d6bc76885db5da0f61358e0f083c893a7fda0101"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.37/ShumaQC-Setup-0.2.37.exe.part03",
+   "sha256": "4368af644c62657a4d017252c2c45e45090fb7482e5aefe1ddfa4e97cd32a6e3"
   }
  ],
- "sha256": "a21b828274c3630780b173b61db62512b78abc465bb27c7a52d0d2f1f7da176a",
+ "sha256": "a1381d584c6a40ec492c98cbc2ed41a24d23ca2a872a2454d65a730250b0c66f",
  "targets": [
   "*"
  ],
- "notes": "גיבוי מוצפן של מאגר השמאויות נשמר בכל הרצה גם בתיקייה המסונכרנת, כדי שהמאגר לא ילך לאיבוד אם מחשב הבודק יתקלקל.",
- "published": "2026-12-10 14:18"
+ "notes": "במחשב בודק התכניות: התוכנה שומרת שקלוד רץ בשעות העבודה, פותחת אותו מחדש אם נסגר, ומודיעה למשרד אם הבדיקות עומדות.",
+ "published": "2026-12-10 16:35"
 }
