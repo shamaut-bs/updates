@@ -1,24 +1,24 @@
 {
- "version": "0.2.35",
- "installer": "ShumaQC-Setup-0.2.35.exe",
+ "version": "0.2.36",
+ "installer": "ShumaQC-Setup-0.2.36.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.35/ShumaQC-Setup-0.2.35.exe.part01",
-   "sha256": "1d9c8ba6a4ad6ff2a0e9ea15388d23bdf6b8f7e9a80feb4f2d118f006b8193c7"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.36/ShumaQC-Setup-0.2.36.exe.part01",
+   "sha256": "267f37401aa20c99e020ba75a676f4779347d0005d1eb2cfa6a6019dfe39db16"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.35/ShumaQC-Setup-0.2.35.exe.part02",
-   "sha256": "6c77f1879acbce49c4a18aa5e1883654103591c04fb7098c4b328303aac6bd73"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.36/ShumaQC-Setup-0.2.36.exe.part02",
+   "sha256": "4b45aec2f2f101676c0ffafc5f694a1fe7d01881a7a4046f09a8ca81beaedf25"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.35/ShumaQC-Setup-0.2.35.exe.part03",
-   "sha256": "ff7ba8f8a3798225d331d543ba1342aeebeafa06d2778e8e3ebcad1fb3c274f8"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.36/ShumaQC-Setup-0.2.36.exe.part03",
+   "sha256": "89cfe8b6590563252d4d3f22d6bc76885db5da0f61358e0f083c893a7fda0101"
   }
  ],
- "sha256": "57a7c48f5fa4f7527b9829429b859515e28106b1d8ff4e39c2a9c226ccde8abf",
+ "sha256": "a21b828274c3630780b173b61db62512b78abc465bb27c7a52d0d2f1f7da176a",
  "targets": [
   "*"
  ],
- "notes": "מאגר השמאויות עובר מקובץ האקסל לקובץ מאגר מוצפן משלו במחשב הבודק: אין יותר המתנה לסגירת האקסל, לכל שמאות מספר קבוע, ועותק לקריאה בלבד בלי שמות לקוחות לבדיקת המאגר.",
- "published": "2026-12-10 12:30"
+ "notes": "גיבוי מוצפן של מאגר השמאויות נשמר בכל הרצה גם בתיקייה המסונכרנת, כדי שהמאגר לא ילך לאיבוד אם מחשב הבודק יתקלקל.",
+ "published": "2026-12-10 14:18"
 }

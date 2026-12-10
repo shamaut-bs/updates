@@ -1,0 +1,204 @@
+﻿# Plan-check worker for the shuma-qc office tool (standalone - no Python needed). Version 3: updates itself.
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 update
+#       -> fetches the newest signed worker files (this script + task.md) from the office updates repository
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 take
+#       -> prints one request as JSON (with "place" and the city's "recipe"), or "none"
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 answer <id> <answer.json> [failed|retry]
+#       -> sends the answer (a JSON object, see task.md) for that request
+#          "retry" = the site blocked us (captcha / too many requests): back to the queue for an hour
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 say <problem|recipe|question|daily|status> <message.json>
+#       -> a message to the office: {"text": "...", "request_id": 12, "city": "...", "data": {...}} (text required)
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 inbox
+#       -> the office's answers to earlier messages, not seen yet (JSON list)
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 vault [dry]
+#       -> one update of the office's past-appraisals register (counts only, never its name or place)
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 vault view
+#       -> writes a read-only copy of the register WITHOUT client names to %LOCALAPPDATA%\shuma-qcault-view.xlsx
+# config.json (next to this file) holds this computer's dashboard identity. It can only take and
+# answer plan-check requests, write to its message box and report "alive" - nothing else.
+param([string]$Command, [string]$Id, [string]$File, [string]$Mode)
+$ErrorActionPreference = "Stop"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+# --- self-update: the same signed-release scheme as the office computers ------------------------
+# The office signs worker/manifest.json with its Ed25519 key (the one the app trusts); a file is
+# replaced only if the signature verifies and the file's SHA-256 matches the signed manifest.
+$UpdateBase = "https://raw.githubusercontent.com/shamaut-bs/updates/main/worker/"
+if ($env:SHUMA_WORKER_TEST_BASE) { $UpdateBase = $env:SHUMA_WORKER_TEST_BASE }   # tests only; the signature is still required
+$OfficeKey = "rCzzvPRmnUpdt00/MJClJT4T+jC90X5hpw7ohEMfeng="
+$Allowed = @("plan-worker.ps1", "task.md")
+
+function Get-Bytes([string]$url) {
+    $wc = New-Object System.Net.WebClient
+    $wc.Headers.Add("Cache-Control", "no-cache")
+    if ($url.StartsWith("https://")) { $url += "?t=" + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
+    return $wc.DownloadData($url)
+}
+
+function Update-Worker {
+    $verFile = Join-Path $PSScriptRoot "version.txt"
+    $have = if (Test-Path $verFile) { (Get-Content -Raw $verFile).Trim() } else { "" }
+    $raw = Get-Bytes ($UpdateBase + "manifest.json")
+    $sig = [Convert]::FromBase64String([Text.Encoding]::ASCII.GetString((Get-Bytes ($UpdateBase + "manifest.json.sig"))).Trim())
+    if (-not ("ShumaEd25519" -as [type])) { Add-Type -TypeDefinition $Ed25519Source -ReferencedAssemblies System.Numerics }
+    if (-not [ShumaEd25519]::Verify([Convert]::FromBase64String($OfficeKey), $raw, $sig)) {
+        return "update rejected: the signature does not verify"
+    }
+    $m = [Text.Encoding]::UTF8.GetString($raw) | ConvertFrom-Json
+    if ($m.version -eq $have) { return "up to date ($have)" }
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $new = @{}
+    foreach ($f in $m.files) {
+        if ($Allowed -notcontains $f.name) { return "update rejected: unexpected file $($f.name)" }
+        $bytes = Get-Bytes ($UpdateBase + $m.version + "/" + $f.name)
+        $hex = -join ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString("x2") })
+        if ($hex -ne $f.sha256.ToLower()) { return "update rejected: $($f.name) does not match the signed manifest" }
+        $new[$f.name] = $bytes
+    }
+    foreach ($name in $new.Keys) {   # PowerShell has already read this whole script - replacing it is safe
+        $tmp = Join-Path $PSScriptRoot ($name + ".new")
+        [IO.File]::WriteAllBytes($tmp, $new[$name])
+        Move-Item -LiteralPath $tmp -Destination (Join-Path $PSScriptRoot $name) -Force
+    }
+    Set-Content -LiteralPath $verFile -Value $m.version -Encoding ASCII
+    return "updated to $($m.version)"
+}
+
+$Ed25519Source = @'
+using System;
+using System.Numerics;
+using System.Security.Cryptography;
+public static class ShumaEd25519
+{
+    static readonly BigInteger P = BigInteger.Pow(2, 255) - 19;
+    static readonly BigInteger L = BigInteger.Pow(2, 252) + BigInteger.Parse("27742317777372353535851937790883648493");
+    static readonly BigInteger D = Mod(-121665 * Inv(121666));
+    static readonly BigInteger I = BigInteger.ModPow(2, (P - 1) / 4, P);
+    static readonly BigInteger[] B = {
+        BigInteger.Parse("15112221349535400772501151409588531511454012693041857206046113283949847762202"),
+        BigInteger.Parse("46316835694926478169428394003475163141307993866256225615783033603165251855960") };
+    static BigInteger Mod(BigInteger a) { BigInteger r = a % P; return r < 0 ? r + P : r; }
+    static BigInteger Inv(BigInteger a) { return BigInteger.ModPow(Mod(a), P - 2, P); }
+    static BigInteger[] Add(BigInteger[] a, BigInteger[] b) {
+        BigInteger t = Mod(D * a[0] * b[0] * a[1] * b[1]);
+        return new BigInteger[] { Mod((a[0] * b[1] + a[1] * b[0]) * Inv(1 + t)), Mod((a[1] * b[1] + a[0] * b[0]) * Inv(1 - t)) };
+    }
+    static BigInteger[] Mul(BigInteger k, BigInteger[] pt) {
+        BigInteger[] r = { BigInteger.Zero, BigInteger.One }; BigInteger[] q = pt;
+        while (k > 0) { if (!k.IsEven) r = Add(r, q); q = Add(q, q); k >>= 1; }
+        return r;
+    }
+    static BigInteger LE(byte[] b, int off, int len) { byte[] t = new byte[len + 1]; Array.Copy(b, off, t, 0, len); return new BigInteger(t); }
+    static byte[] Encode(BigInteger[] pt) {
+        byte[] y = pt[1].ToByteArray(); byte[] o = new byte[32]; Array.Copy(y, o, Math.Min(32, y.Length));
+        if (!pt[0].IsEven) o[31] |= 0x80; return o;
+    }
+    static BigInteger[] Decode(byte[] s) {
+        byte[] c = (byte[])s.Clone(); bool sign = (c[31] & 0x80) != 0; c[31] &= 0x7f;
+        BigInteger y = LE(c, 0, 32); if (y >= P) return null;
+        BigInteger u = Mod(y * y - 1), v = Mod(D * y * y + 1), x2 = Mod(u * Inv(v));
+        BigInteger x = BigInteger.ModPow(x2, (P + 3) / 8, P);
+        if (Mod(x * x - x2) != 0) x = Mod(x * I);
+        if (Mod(x * x - x2) != 0) return null;
+        if (x.IsZero && sign) return null;
+        if (!x.IsEven != sign) x = P - x;
+        return new BigInteger[] { x, y };
+    }
+    public static bool Verify(byte[] publicKey, byte[] message, byte[] signature) {
+        if (publicKey == null || publicKey.Length != 32 || signature == null || signature.Length != 64) return false;
+        BigInteger[] a = Decode(publicKey); byte[] rb = new byte[32]; Array.Copy(signature, 0, rb, 0, 32);
+        BigInteger[] r = Decode(rb); if (a == null || r == null) return false;
+        BigInteger s = LE(signature, 32, 32); if (s >= L) return false;
+        byte[] h; using (SHA512 sha = SHA512.Create()) {
+            byte[] all = new byte[64 + message.Length];
+            Array.Copy(rb, 0, all, 0, 32); Array.Copy(publicKey, 0, all, 32, 32); Array.Copy(message, 0, all, 64, message.Length);
+            h = sha.ComputeHash(all);
+        }
+        BigInteger k = LE(h, 0, 64) % L;
+        byte[] left = Encode(Mul(s, B)), right = Encode(Add(r, Mul(k, a)));
+        for (int i = 0; i < 32; i++) if (left[i] != right[i]) return false;
+        return true;
+    }
+}
+'@
+
+# --- dashboard calls ---------------------------------------------------------------------------
+function Get-Config { return Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot "config.json") | ConvertFrom-Json }
+
+function Call-Rpc([string]$fn, [string]$json) {
+    $cfg = Get-Config
+    $bytes = [System.Text.Encoding]::UTF8.GetBytes($json)
+    $headers = @{ "apikey" = $cfg.key; "Accept" = "application/json" }
+    $resp = Invoke-WebRequest -UseBasicParsing -Method Post -Uri ($cfg.url.TrimEnd("/") + "/rest/v1/rpc/" + $fn) `
+        -Headers $headers -ContentType "application/json; charset=utf-8" -Body $bytes -TimeoutSec 60
+    return [System.Text.Encoding]::UTF8.GetString($resp.RawContentStream.ToArray())
+}
+
+function Auth-Json([hashtable]$body) {
+    $cfg = Get-Config
+    $body["p_install"] = $cfg.install_id
+    $body["p_token"] = $cfg.token
+    return ($body | ConvertTo-Json -Depth 8 -Compress)
+}
+
+if ($Command -eq "update") {
+    try { Write-Output (Update-Worker) } catch { Write-Output ("update skipped: " + $_.Exception.Message) }
+    exit 0
+}
+if ($Command -eq "take") {
+    $ver = if (Test-Path (Join-Path $PSScriptRoot "version.txt")) { (Get-Content -Raw (Join-Path $PSScriptRoot "version.txt")).Trim() } else { "3" }
+    # tell the dashboard this computer is alive (shown on the board like the other computers)
+    $null = Call-Rpc "qc_report" (Auth-Json @{ p_name = "בודק תכניות"; p_version = "worker-$ver"; p_info = @{ role = "plan worker" } })
+    $text = Call-Rpc "qc_plan_take" (Auth-Json @{})
+    if (-not $text -or $text.Trim() -eq "null" -or $text.Trim() -eq "") { Write-Output "none" } else { Write-Output $text }
+    exit 0
+}
+if ($Command -eq "answer" -and $Id -and $File) {
+    $cfg = Get-Config
+    $raw = (Get-Content -Raw -Encoding UTF8 $File).Trim()
+    if (-not ($raw.StartsWith("{") -or $raw.StartsWith("["))) { Write-Output "answer file must be JSON"; exit 2 }
+    $null = $raw | ConvertFrom-Json   # must parse
+    if ($raw.Length -gt 55000) { Write-Output "answer too long - shorten notes"; exit 2 }
+    $failed = if ($Mode -eq "failed") { "true" } else { "false" }
+    $retry = if ($Mode -eq "retry") { "true" } else { "false" }
+    # the result is passed through as JSON text (not re-serialized) so Hebrew and nesting stay intact
+    $json = '{"p_install":' + ($cfg.install_id | ConvertTo-Json) + ',"p_token":' + ($cfg.token | ConvertTo-Json) +
+            ',"p_id":' + [int64]$Id + ',"p_result":' + $raw + ',"p_failed":' + $failed + ',"p_retry":' + $retry + '}'
+    $null = Call-Rpc "qc_plan_answer" $json
+    Remove-Item -LiteralPath $File -ErrorAction SilentlyContinue
+    Write-Output "sent"
+    exit 0
+}
+if ($Command -eq "say" -and $Id -and $File) {
+    $kinds = @("problem", "recipe", "question", "daily", "status")
+    if ($kinds -notcontains $Id) { Write-Output ("kind must be one of: " + ($kinds -join ", ")); exit 2 }
+    $msg = Get-Content -Raw -Encoding UTF8 $File | ConvertFrom-Json
+    if (-not $msg.text) { Write-Output "message needs text"; exit 2 }
+    $body = @{ p_kind = $Id; p_text = [string]$msg.text }
+    if ($msg.request_id) { $body["p_request_id"] = [int64]$msg.request_id }
+    if ($msg.city) { $body["p_city"] = [string]$msg.city }
+    if ($msg.data) { $body["p_data"] = $msg.data }
+    $null = Call-Rpc "qc_worker_say" (Auth-Json $body)
+    Remove-Item -LiteralPath $File -ErrorAction SilentlyContinue
+    Write-Output "said"
+    exit 0
+}
+if ($Command -eq "vault") {
+    # the office's past-appraisals register: one run of the app's updater (counts only until the owner arms it).
+    # Prints counts only - never the register's name or place.
+    $exe = Join-Path $env:LOCALAPPDATA "Programs\ShumaQC\ShumaQC.exe"
+    if (-not (Test-Path $exe)) { Write-Output '{"ok": false, "error": "the office app is not installed here"}'; exit 0 }
+    $args = @("--vault-update"); if ($Id -eq "dry") { $args += "--dry" }
+    $res = Join-Path $env:LOCALAPPDATA "shuma-qc\vault-result.json"
+    if ($Id -eq "view") { $args = @("--vault-view"); $res = Join-Path $env:LOCALAPPDATA "shuma-qc\vault-view.json" }
+    $null = Start-Process -FilePath $exe -ArgumentList $args -Wait -PassThru -WindowStyle Hidden
+    if (Test-Path $res) { Write-Output (Get-Content -Raw -Encoding UTF8 $res) } else { Write-Output '{"ok": false, "error": "no result"}' }
+    exit 0
+}
+if ($Command -eq "inbox") {
+    Write-Output (Call-Rpc "qc_worker_inbox" (Auth-Json @{}))
+    exit 0
+}
+Write-Output "usage: plan-worker.ps1 update | take | answer <id> <answer.json> [failed|retry] | say <kind> <message.json> | inbox | vault [dry|view]"
+exit 2
