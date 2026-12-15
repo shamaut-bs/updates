@@ -189,6 +189,16 @@ THE JOBS
    d. Delete both files. Send ONE "status" message "משימה 5: ..." : is Chrome connected, did each document download and
       open, how many pages you could read, and the exact error if something failed.
 
+6. (15.12.2026) The owner's answer to your question of 14.12 about the 708 rows where the file's name fits the register's
+   number but the document itself shows another number (you kept the row numbers). For each of them compare the document
+   with the register row: the ADDRESS (street and building; the apartment too when both have one) and the CURRENT VALUE.
+   - Both match: it is the row's document. If the date at its top differs from the register's "תאריך שומה", put a date
+     correction in the fill file ("שורה", "תיקייה", "תאריך שומה", "מקור").
+   - Either one differs, or is missing on either side: skip the row, change nothing.
+   Never change "מס' שמאות" in this job; corrections you already gave in job 4 stay. A date field that updates itself is
+   not the document's date: use the PDF of the same file, or skip. If vault-fill.xlsx is waiting, add your rows to it.
+   Final message: rows matched, dates corrected, dates already right, skipped because of address / value / missing data.
+
 MESSAGES TO THE OFFICE - the office reads them; write them in Hebrew, short and concrete. Write the message as JSON
 {"text": "...", "request_id": <the request id, if any>, "city": "...", "data": {...optional details}} to
 C:\PlanWorker\message.json and run:
