@@ -1,0 +1,393 @@
+﻿# Plan-check worker for the shuma-qc office tool (standalone - no Python needed). Version 3: updates itself.
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 update
+#       -> fetches the newest signed worker files (this script + task.md) from the office updates repository
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 take
+#       -> prints one request as JSON (with "place" and the city's "recipe"), or "none"
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 answer <id> <answer.json> [failed|retry]
+#       -> sends the answer (a JSON object, see task.md) for that request
+#          "retry" = the site blocked us (captcha / too many requests): back to the queue for an hour
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 say <problem|recipe|question|daily|status> <message.json>
+#       -> a message to the office: {"text": "...", "request_id": 12, "city": "...", "data": {...}} (text required)
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 inbox
+#       -> the office's answers to earlier messages, not seen yet (JSON list)
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 vault [dry]
+#       -> one update of the office's past-appraisals register (counts only, never its name or place)
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 vault view
+#       -> writes a read-only copy of the register WITHOUT client names to %LOCALAPPDATA%\shuma-qc\vault-view.xlsx
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 comps <key|take|state|shot|submit|fail> ...
+#       -> comparable-transaction searches for the new office system (see task.md, COMPS SEARCHES)
+#   powershell -ExecutionPolicy Bypass -File C:\PlanWorker\plan-worker.ps1 building
+#       -> carries the public building-file pages and drawings the new office system asks for (no browser, no judgement)
+# config.json (next to this file) holds this computer's dashboard identity. It can only take and
+# answer plan-check requests, write to its message box and report "alive" - nothing else.
+param([string]$Command, [string]$Id, [string]$File, [string]$Mode)
+$ErrorActionPreference = "Stop"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+# --- self-update: the same signed-release scheme as the office computers ------------------------
+# The office signs worker/manifest.json with its Ed25519 key (the one the app trusts); a file is
+# replaced only if the signature verifies and the file's SHA-256 matches the signed manifest.
+$UpdateBase = "https://raw.githubusercontent.com/shamaut-bs/updates/main/worker/"
+if ($env:SHUMA_WORKER_TEST_BASE) { $UpdateBase = $env:SHUMA_WORKER_TEST_BASE }   # tests only; the signature is still required
+$OfficeKey = "rCzzvPRmnUpdt00/MJClJT4T+jC90X5hpw7ohEMfeng="
+$Allowed = @("plan-worker.ps1", "task.md")
+
+function Get-Bytes([string]$url) {
+    $wc = New-Object System.Net.WebClient
+    $wc.Headers.Add("Cache-Control", "no-cache")
+    if ($url.StartsWith("https://")) { $url += "?t=" + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
+    return $wc.DownloadData($url)
+}
+
+function Update-Worker {
+    $verFile = Join-Path $PSScriptRoot "version.txt"
+    $have = if (Test-Path $verFile) { (Get-Content -Raw $verFile).Trim() } else { "" }
+    $raw = Get-Bytes ($UpdateBase + "manifest.json")
+    $sig = [Convert]::FromBase64String([Text.Encoding]::ASCII.GetString((Get-Bytes ($UpdateBase + "manifest.json.sig"))).Trim())
+    if (-not ("ShumaEd25519" -as [type])) { Add-Type -TypeDefinition $Ed25519Source -ReferencedAssemblies System.Numerics }
+    if (-not [ShumaEd25519]::Verify([Convert]::FromBase64String($OfficeKey), $raw, $sig)) {
+        return "update rejected: the signature does not verify"
+    }
+    $m = [Text.Encoding]::UTF8.GetString($raw) | ConvertFrom-Json
+    if ($m.version -eq $have) { return "up to date ($have)" }
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $new = @{}
+    foreach ($f in $m.files) {
+        if ($Allowed -notcontains $f.name) { return "update rejected: unexpected file $($f.name)" }
+        $bytes = Get-Bytes ($UpdateBase + $m.version + "/" + $f.name)
+        $hex = -join ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString("x2") })
+        if ($hex -ne $f.sha256.ToLower()) { return "update rejected: $($f.name) does not match the signed manifest" }
+        $new[$f.name] = $bytes
+    }
+    foreach ($name in $new.Keys) {   # PowerShell has already read this whole script - replacing it is safe
+        $tmp = Join-Path $PSScriptRoot ($name + ".new")
+        [IO.File]::WriteAllBytes($tmp, $new[$name])
+        Move-Item -LiteralPath $tmp -Destination (Join-Path $PSScriptRoot $name) -Force
+    }
+    Set-Content -LiteralPath $verFile -Value $m.version -Encoding ASCII
+    return "updated to $($m.version)"
+}
+
+$Ed25519Source = @'
+using System;
+using System.Numerics;
+using System.Security.Cryptography;
+public static class ShumaEd25519
+{
+    static readonly BigInteger P = BigInteger.Pow(2, 255) - 19;
+    static readonly BigInteger L = BigInteger.Pow(2, 252) + BigInteger.Parse("27742317777372353535851937790883648493");
+    static readonly BigInteger D = Mod(-121665 * Inv(121666));
+    static readonly BigInteger I = BigInteger.ModPow(2, (P - 1) / 4, P);
+    static readonly BigInteger[] B = {
+        BigInteger.Parse("15112221349535400772501151409588531511454012693041857206046113283949847762202"),
+        BigInteger.Parse("46316835694926478169428394003475163141307993866256225615783033603165251855960") };
+    static BigInteger Mod(BigInteger a) { BigInteger r = a % P; return r < 0 ? r + P : r; }
+    static BigInteger Inv(BigInteger a) { return BigInteger.ModPow(Mod(a), P - 2, P); }
+    static BigInteger[] Add(BigInteger[] a, BigInteger[] b) {
+        BigInteger t = Mod(D * a[0] * b[0] * a[1] * b[1]);
+        return new BigInteger[] { Mod((a[0] * b[1] + a[1] * b[0]) * Inv(1 + t)), Mod((a[1] * b[1] + a[0] * b[0]) * Inv(1 - t)) };
+    }
+    static BigInteger[] Mul(BigInteger k, BigInteger[] pt) {
+        BigInteger[] r = { BigInteger.Zero, BigInteger.One }; BigInteger[] q = pt;
+        while (k > 0) { if (!k.IsEven) r = Add(r, q); q = Add(q, q); k >>= 1; }
+        return r;
+    }
+    static BigInteger LE(byte[] b, int off, int len) { byte[] t = new byte[len + 1]; Array.Copy(b, off, t, 0, len); return new BigInteger(t); }
+    static byte[] Encode(BigInteger[] pt) {
+        byte[] y = pt[1].ToByteArray(); byte[] o = new byte[32]; Array.Copy(y, o, Math.Min(32, y.Length));
+        if (!pt[0].IsEven) o[31] |= 0x80; return o;
+    }
+    static BigInteger[] Decode(byte[] s) {
+        byte[] c = (byte[])s.Clone(); bool sign = (c[31] & 0x80) != 0; c[31] &= 0x7f;
+        BigInteger y = LE(c, 0, 32); if (y >= P) return null;
+        BigInteger u = Mod(y * y - 1), v = Mod(D * y * y + 1), x2 = Mod(u * Inv(v));
+        BigInteger x = BigInteger.ModPow(x2, (P + 3) / 8, P);
+        if (Mod(x * x - x2) != 0) x = Mod(x * I);
+        if (Mod(x * x - x2) != 0) return null;
+        if (x.IsZero && sign) return null;
+        if (!x.IsEven != sign) x = P - x;
+        return new BigInteger[] { x, y };
+    }
+    public static bool Verify(byte[] publicKey, byte[] message, byte[] signature) {
+        if (publicKey == null || publicKey.Length != 32 || signature == null || signature.Length != 64) return false;
+        BigInteger[] a = Decode(publicKey); byte[] rb = new byte[32]; Array.Copy(signature, 0, rb, 0, 32);
+        BigInteger[] r = Decode(rb); if (a == null || r == null) return false;
+        BigInteger s = LE(signature, 32, 32); if (s >= L) return false;
+        byte[] h; using (SHA512 sha = SHA512.Create()) {
+            byte[] all = new byte[64 + message.Length];
+            Array.Copy(rb, 0, all, 0, 32); Array.Copy(publicKey, 0, all, 32, 32); Array.Copy(message, 0, all, 64, message.Length);
+            h = sha.ComputeHash(all);
+        }
+        BigInteger k = LE(h, 0, 64) % L;
+        byte[] left = Encode(Mul(s, B)), right = Encode(Add(r, Mul(k, a)));
+        for (int i = 0; i < 32; i++) if (left[i] != right[i]) return false;
+        return true;
+    }
+}
+'@
+
+# --- dashboard calls ---------------------------------------------------------------------------
+function Get-Config { return Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot "config.json") | ConvertFrom-Json }
+
+function Call-Rpc([string]$fn, [string]$json) {
+    $cfg = Get-Config
+    $bytes = [System.Text.Encoding]::UTF8.GetBytes($json)
+    $headers = @{ "apikey" = $cfg.key; "Accept" = "application/json" }
+    $resp = Invoke-WebRequest -UseBasicParsing -Method Post -Uri ($cfg.url.TrimEnd("/") + "/rest/v1/rpc/" + $fn) `
+        -Headers $headers -ContentType "application/json; charset=utf-8" -Body $bytes -TimeoutSec 60
+    return [System.Text.Encoding]::UTF8.GetString($resp.RawContentStream.ToArray())
+}
+
+function Auth-Json([hashtable]$body) {
+    $cfg = Get-Config
+    $body["p_install"] = $cfg.install_id
+    $body["p_token"] = $cfg.token
+    return ($body | ConvertTo-Json -Depth 8 -Compress)
+}
+
+# alive-mark (10.12.2026): every scheduled run starts with "update" and then "take"; the office app on
+# this computer watches this file and reopens Claude if the runs stop during working hours
+if ($Command -eq "update" -or $Command -eq "take") {
+    try { Set-Content -LiteralPath (Join-Path $PSScriptRoot "last-run.txt") -Value ([DateTime]::Now.ToString("o")) -Encoding ASCII } catch { }
+}
+if ($Command -eq "update") {
+    try { Write-Output (Update-Worker) } catch { Write-Output ("update skipped: " + $_.Exception.Message) }
+    exit 0
+}
+if ($Command -eq "take") {
+    $ver = if (Test-Path (Join-Path $PSScriptRoot "version.txt")) { (Get-Content -Raw (Join-Path $PSScriptRoot "version.txt")).Trim() } else { "3" }
+    # tell the dashboard this computer is alive (shown on the board like the other computers)
+    $null = Call-Rpc "qc_report" (Auth-Json @{ p_name = "בודק תכניות"; p_version = "worker-$ver"; p_info = @{ role = "plan worker" } })
+    $text = Call-Rpc "qc_plan_take" (Auth-Json @{})
+    if (-not $text -or $text.Trim() -eq "null" -or $text.Trim() -eq "") { Write-Output "none" } else { Write-Output $text }
+    exit 0
+}
+if ($Command -eq "answer" -and $Id -and $File) {
+    $cfg = Get-Config
+    $raw = (Get-Content -Raw -Encoding UTF8 $File).Trim()
+    if (-not ($raw.StartsWith("{") -or $raw.StartsWith("["))) { Write-Output "answer file must be JSON"; exit 2 }
+    $null = $raw | ConvertFrom-Json   # must parse
+    if ($raw.Length -gt 55000) { Write-Output "answer too long - shorten notes"; exit 2 }
+    $failed = if ($Mode -eq "failed") { "true" } else { "false" }
+    $retry = if ($Mode -eq "retry") { "true" } else { "false" }
+    # the result is passed through as JSON text (not re-serialized) so Hebrew and nesting stay intact
+    $json = '{"p_install":' + ($cfg.install_id | ConvertTo-Json) + ',"p_token":' + ($cfg.token | ConvertTo-Json) +
+            ',"p_id":' + [int64]$Id + ',"p_result":' + $raw + ',"p_failed":' + $failed + ',"p_retry":' + $retry + '}'
+    $null = Call-Rpc "qc_plan_answer" $json
+    Remove-Item -LiteralPath $File -ErrorAction SilentlyContinue
+    Write-Output "sent"
+    exit 0
+}
+if ($Command -eq "say" -and $Id -and $File) {
+    $kinds = @("problem", "recipe", "question", "daily", "status")
+    if ($kinds -notcontains $Id) { Write-Output ("kind must be one of: " + ($kinds -join ", ")); exit 2 }
+    $msg = Get-Content -Raw -Encoding UTF8 $File | ConvertFrom-Json
+    if (-not $msg.text) { Write-Output "message needs text"; exit 2 }
+    $body = @{ p_kind = $Id; p_text = [string]$msg.text }
+    if ($msg.request_id) { $body["p_request_id"] = [int64]$msg.request_id }
+    if ($msg.city) { $body["p_city"] = [string]$msg.city }
+    if ($msg.data) { $body["p_data"] = $msg.data }
+    $null = Call-Rpc "qc_worker_say" (Auth-Json $body)
+    Remove-Item -LiteralPath $File -ErrorAction SilentlyContinue
+    Write-Output "said"
+    exit 0
+}
+if ($Command -eq "vault") {
+    # the office's past-appraisals register: one run of the app's updater (counts only until the owner arms it).
+    # Prints counts only - never the register's name or place.
+    $exe = Join-Path $env:LOCALAPPDATA "Programs\ShumaQC\ShumaQC.exe"
+    if (-not (Test-Path $exe)) { Write-Output '{"ok": false, "error": "the office app is not installed here"}'; exit 0 }
+    $args = @("--vault-update"); if ($Id -eq "dry") { $args += "--dry" }
+    $res = Join-Path $env:LOCALAPPDATA "shuma-qc\vault-result.json"
+    if ($Id -eq "view") { $args = @("--vault-view"); $res = Join-Path $env:LOCALAPPDATA "shuma-qc\vault-view.json" }
+    $null = Start-Process -FilePath $exe -ArgumentList $args -Wait -PassThru -WindowStyle Hidden
+    if (Test-Path $res) { Write-Output (Get-Content -Raw -Encoding UTF8 $res) } else { Write-Output '{"ok": false, "error": "no result"}' }
+    exit 0
+}
+if ($Command -eq "inbox") {
+    Write-Output (Call-Rpc "qc_worker_inbox" (Auth-Json @{}))
+    exit 0
+}
+# --- the new office system: comparable-transaction searches (20.12.2026) -------------------------
+# This computer's key for the new system lives ONLY in comps.key next to this script, encrypted for this
+# Windows user (DPAPI). The system keeps only its fingerprint. Never print the key or the file.
+$CompsUrl = "https://dxftwyasjjgmujydvskf.supabase.co/functions/v1/collector"
+$CompsKeyFile = Join-Path $PSScriptRoot "comps.key"
+
+function Get-CompsKey {
+    if (-not (Test-Path $CompsKeyFile)) { throw "no comps key on this computer (run: plan-worker.ps1 comps key)" }
+    $sec = (Get-Content -Raw $CompsKeyFile).Trim() | ConvertTo-SecureString
+    return [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
+}
+
+function Call-Comps([hashtable]$body, [string]$rawJson) {
+    $json = if ($rawJson) { $rawJson } else { $body | ConvertTo-Json -Depth 10 -Compress }
+    $resp = Invoke-WebRequest -UseBasicParsing -Method Post -Uri $CompsUrl -TimeoutSec 120 `
+        -Headers @{ "x-collector-key" = (Get-CompsKey) } -ContentType "application/json; charset=utf-8" `
+        -Body ([Text.Encoding]::UTF8.GetBytes($json))
+    return [Text.Encoding]::UTF8.GetString($resp.RawContentStream.ToArray())
+}
+
+if ($Command -eq "comps") {
+    try {
+        switch ($Id) {
+            "key" {
+                # once per computer: makes the key, keeps it encrypted, prints ONLY its fingerprint (not secret)
+                if (Test-Path $CompsKeyFile) { Write-Output "a key already exists on this computer; nothing changed"; exit 0 }
+                $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b)
+                $key = -join ($b | ForEach-Object { $_.ToString("x2") })
+                ConvertTo-SecureString $key -AsPlainText -Force | ConvertFrom-SecureString | Set-Content -LiteralPath $CompsKeyFile -Encoding ASCII
+                $fp = -join ([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($key)) | ForEach-Object { $_.ToString("x2") })
+                Write-Output ("fingerprint: " + $fp)
+            }
+            "take"   { Write-Output (Call-Comps @{ op = "take" }) }
+            "state"  { Write-Output (Call-Comps @{ op = "state"; jobId = [int64]$File; state = $Mode }) }
+            "shot" {
+                # plan-worker.ps1 comps shot <jobId> <image file>  -> prints the stored path; the file is deleted after upload
+                $bytes = [IO.File]::ReadAllBytes($Mode)
+                $raw = '{"op":"screenshot","jobId":' + [int64]$File + ',"name":' + ([IO.Path]::GetFileName($Mode) | ConvertTo-Json) +
+                       ',"contentBase64":"' + [Convert]::ToBase64String($bytes) + '"}'
+                Write-Output (Call-Comps $null $raw)
+                Remove-Item -LiteralPath $Mode -ErrorAction SilentlyContinue
+            }
+            "submit" {
+                # plan-worker.ps1 comps submit <jobId> <result.json>   result.json = {"rows":[...], "searches":[...], "notes":"..."}
+                $res = (Get-Content -Raw -Encoding UTF8 $Mode).Trim()
+                $null = $res | ConvertFrom-Json   # must parse
+                $raw = '{"op":"submit","jobId":' + [int64]$File + ',' + $res.Substring(1)
+                Write-Output (Call-Comps $null $raw)
+                Remove-Item -LiteralPath $Mode -ErrorAction SilentlyContinue
+            }
+            "partial" {
+                # plan-worker.ps1 comps partial <jobId> <result.json>   what the open sites gave, before the Tax Authority's
+                # sign-in: the case shows it at once. The file STAYS here - the final submit sends all of it with the rest.
+                $res = (Get-Content -Raw -Encoding UTF8 $Mode).Trim()
+                $null = $res | ConvertFrom-Json   # must parse
+                $raw = '{"op":"partial","jobId":' + [int64]$File + ',' + $res.Substring(1)
+                Write-Output (Call-Comps $null $raw)
+            }
+            "fail"   { Write-Output (Call-Comps @{ op = "fail"; jobId = [int64]$File; error = [string]$Mode }) }
+            default  { Write-Output "usage: plan-worker.ps1 comps key | take | state <jobId> <collecting|waiting_login> | shot <jobId> <image> | partial <jobId> <result.json> | submit <jobId> <result.json> | fail <jobId> <reason>"; exit 2 }
+        }
+    } catch {
+        $msg = $_.Exception.Message
+        try { $msg += " | " + (New-Object IO.StreamReader($_.Exception.Response.GetResponseStream())).ReadToEnd() } catch { }
+        Write-Output ("comps error: " + $msg)
+        exit 1
+    }
+    exit 0
+}
+# --- the new office system: the building's public file (21.12.2026) -------------------------------
+# A courier only: the office system says which page or file to bring next, this computer brings it. It goes ONLY to the
+# two hosts of the city building files and to Dropbox's one-time upload links, one request at a time, and never tries a
+# refused page again. Pages are passed on as they are; nothing is kept on this computer.
+$BuildingHosts = @("handasi.complot.co.il", "archive.gis-net.co.il")
+
+function Assert-Host([string]$url, [string[]]$hosts) {
+    $u = [Uri]$url
+    if ($u.Scheme -ne "https" -or -not $u.IsDefaultPort -or $u.UserInfo -or $hosts -notcontains $u.Host) { throw "refused address: $($u.Host)" }
+}
+
+function Get-BuildingPage($step) {
+    Assert-Host $step.url $BuildingHosts
+    $a = @{ UseBasicParsing = $true; Uri = $step.url; TimeoutSec = 40; MaximumRedirection = 0; ErrorAction = "Stop" }
+    if ($step.body) { $a.Method = "Post"; $a.Body = [Text.Encoding]::UTF8.GetBytes([string]$step.body); $a.ContentType = "application/json; charset=utf-8" }
+    try { $resp = Invoke-WebRequest @a } catch {
+        if ($_.Exception.Response -and [int]$_.Exception.Response.StatusCode -eq 429) { $script:SlowDown = $true }
+        return ""
+    }
+    $b = $resp.RawContentStream.ToArray()
+    if ($b.Length -gt 3MB) { return "" }
+    return [Convert]::ToBase64String($b)
+}
+
+function Send-BuildingFile($step) {
+    Assert-Host $step.url $BuildingHosts
+    Assert-Host $step.upload @("content.dropboxapi.com")
+    $tmp = [IO.Path]::GetTempFileName()
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri $step.url -OutFile $tmp -TimeoutSec 300 -MaximumRedirection 0 -ErrorAction Stop
+        $size = (Get-Item -LiteralPath $tmp).Length
+        if ($size -lt 1000 -or $size -gt 100MB) { return $false }
+        $null = Invoke-WebRequest -UseBasicParsing -Method Post -Uri $step.upload -InFile $tmp -ContentType "application/octet-stream" -TimeoutSec 600 -ErrorAction Stop
+        return $true
+    } catch {
+        if ($_.Exception.Response -and [int]$_.Exception.Response.StatusCode -eq 429) { $script:SlowDown = $true }
+        return $false
+    } finally { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+}
+
+# The courier runs by itself every five minutes, apart from the agent's runs, so papers never wait for a browser job.
+$BuildingTask = "ShumaBuildingFiles"
+$BuildingLog = Join-Path $PSScriptRoot "building-last.txt"
+$BuildingErr = Join-Path $PSScriptRoot "building-error.txt"   # kept until the agent has seen it
+if ($Command -eq "building-task") {
+    # makes the Windows task when it is missing; prints "on" and how its last run ended
+    try {
+        if (-not (Test-Path $CompsKeyFile)) { Write-Output "off (no key on this computer)"; exit 0 }
+        if (-not (Get-ScheduledTask -TaskName $BuildingTask -ErrorAction SilentlyContinue)) {
+            $act = New-ScheduledTaskAction -Execute "conhost.exe" -Argument ('--headless powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + $PSCommandPath + '" building auto')
+            $trg = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
+            $set = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+            $null = Register-ScheduledTask -TaskName $BuildingTask -Action $act -Trigger $trg -Settings $set -Description "Brings building files for the office system" -ErrorAction Stop
+        }
+        $last = if (Test-Path $BuildingLog) { (Get-Content -Raw -Encoding UTF8 $BuildingLog).Trim() } else { "not run yet" }
+        Write-Output ("on; last run: " + $last)
+        if (Test-Path $BuildingErr) {
+            Write-Output ("error since your last look: " + (Get-Content -Raw -Encoding UTF8 $BuildingErr).Trim())
+            Remove-Item -LiteralPath $BuildingErr -Force -ErrorAction SilentlyContinue
+        }
+    } catch { Write-Output ("off: " + $_.Exception.Message) }
+    exit 0
+}
+if ($Command -eq "building") {
+    $script:SlowDown = $false
+    $ProgressPreference = "SilentlyContinue"   # the progress bar makes downloads many times slower
+    if (-not (Test-Path $CompsKeyFile)) { Write-Output "none (no key on this computer)"; exit 0 }
+    $auto = $Id -eq "auto"; $now = Get-Date
+    # the agent's own working hours: Sunday to Friday, 7:00 to 20:59
+    if ($auto -and ($now.DayOfWeek -eq "Saturday" -or $now.Hour -lt 7 -or $now.Hour -gt 20)) { exit 0 }
+    # one courier at a time: two together would double the pace at the city's site
+    $lock = New-Object Threading.Mutex($false, "Local\ShumaBuildingFiles")
+    try { $mine = $lock.WaitOne(0) } catch [Threading.AbandonedMutexException] { $mine = $true }
+    if (-not $mine) { Write-Output "busy (already running)"; exit 0 }
+    $said = New-Object Collections.Generic.List[string]
+    function Say([string]$text) { $said.Add($text); Write-Output $text }
+    function Save-Log { try { Set-Content -LiteralPath $BuildingLog -Encoding UTF8 -Value ((Get-Date -Format "dd/MM HH:mm") + " " + ($said -join "; ")) } catch { } }
+    try {
+        $cuts = 0
+        for ($jobs = 0; $jobs -lt 5; $jobs++) {
+          try {
+            # "alone": this is the only courier here (the lock above), so a job of ours still marked running was cut: go on with it
+            $r = Call-Comps @{ op = "building_take"; alone = $true } | ConvertFrom-Json
+            if (-not $r.jobId) { break }
+            for ($i = 0; $r.step -and $i -lt 40; $i++) {
+                Start-Sleep -Seconds 5   # a person's pace: the site refuses quick requests
+                if ($r.step.kind -eq "page") { $body = @{ op = "building_page"; jobId = $r.jobId; pageBase64 = [string](Get-BuildingPage $r.step) } }
+                elseif ($r.step.kind -eq "file") { $body = @{ op = "building_file"; jobId = $r.jobId; ok = [bool](Send-BuildingFile $r.step) } }
+                else { throw "unknown step" }
+                if ($script:SlowDown) { $body.slowDown = $true }
+                $r = Call-Comps $body | ConvertFrom-Json
+            }
+            Say ("building " + $r.jobId + ": " + $r.state)
+            if ($script:SlowDown) { break }   # the site asked to slow down: nothing more in this run
+          } catch {
+            # the line to the office system broke: a short rest, and the same job goes on from the page it stopped at
+            $cuts++
+            Set-Content -LiteralPath $BuildingErr -Encoding UTF8 -Value ((Get-Date -Format "dd/MM HH:mm") + " " + $_.Exception.Message) -ErrorAction SilentlyContinue
+            if ($cuts -ge 3) { throw }
+            Start-Sleep -Seconds 20
+          }
+        }
+        if ($jobs -eq 0) { Say "none" }
+        Save-Log
+    } catch {
+        Say ("building error: " + $_.Exception.Message)
+        Save-Log
+        exit 1
+    }
+    exit 0
+}
+Write-Output "usage: plan-worker.ps1 update | take | answer <id> <answer.json> [failed|retry] | say <kind> <message.json> | inbox | vault [dry|view] | comps ... | building | building-task"
+exit 2
