@@ -1,36 +1,36 @@
 {
- "version": "0.2.39",
- "installer": "ShumaQC-Setup-0.2.39.exe",
+ "version": "0.2.40",
+ "installer": "ShumaQC-Setup-0.2.40.exe",
  "parts": [
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.39/ShumaQC-Setup-0.2.39.exe.part01",
-   "sha256": "60e207fda3912c5c56665e79850cc06697e737827583dc6e074e06b7b1b6f942"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.40/ShumaQC-Setup-0.2.40.exe.part01",
+   "sha256": "616da45bf72d660ea2728b35492b72580b41c1b8d71c2f8de90d26245537c430"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.39/ShumaQC-Setup-0.2.39.exe.part02",
-   "sha256": "2de53bdf72e71e18b43917961a01bf5a2124dad1170c9e004918f3c5fc1dc6f3"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.40/ShumaQC-Setup-0.2.40.exe.part02",
+   "sha256": "2365f862cb4d6b3f278ab47c2d3e5898bbeab292c4d29c4a1563995e87425d09"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.39/ShumaQC-Setup-0.2.39.exe.part03",
-   "sha256": "b2fc74f13e240fa49e4c8285e232db894accc1b293499fc4403b373c6721d704"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.40/ShumaQC-Setup-0.2.40.exe.part03",
+   "sha256": "8a2e307b489d806d6f3e7c24ed707154e13350349b79f80c6f4811736231a006"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.39/ShumaQC-Setup-0.2.39.exe.part04",
-   "sha256": "d40e2b45c33e49dd203eadae5f4fe480330d2932c0673f7ed7164ac9b0cee010"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.40/ShumaQC-Setup-0.2.40.exe.part04",
+   "sha256": "af2ead37c25f5adcd15788803ff42932e236f5467785863066530ee1f6754664"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.39/ShumaQC-Setup-0.2.39.exe.part05",
-   "sha256": "a0160b0e6c560b567afb069177b5b01405de6d2b986273fe702604fb8fa27fd2"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.40/ShumaQC-Setup-0.2.40.exe.part05",
+   "sha256": "3f53abec11b0ba1ca02359870e4d83cb3d90f464caf57a8cd6fbada447f85956"
   },
   {
-   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.39/ShumaQC-Setup-0.2.39.exe.part06",
-   "sha256": "99a8a2bfa59006783c355dd983e446dca805a09ece07df53c456fd8ca9eaf147"
+   "url": "https://raw.githubusercontent.com/shamaut-bs/updates/main/releases/0.2.40/ShumaQC-Setup-0.2.40.exe.part06",
+   "sha256": "5b2fb86426da51660f70801b927d687be1cc9689f7c785257b4f9646971cadbe"
   }
  ],
- "sha256": "e2528c76b732e5337b382d6886ed0f97e76e3950d45994d00ea5b7717b15537b",
+ "sha256": "244815c5a707fc932d86eda7f222e8d557564ee5bf5bdcdaa8dcd3c7757afad8",
  "targets": [
   "*"
  ],
- "notes": "בדיקות חדשות לפי בנק: בבינלאומי - השטח לחיוב לפי הארנונה מופיע בדוח ותואם לחשבון. בפועלים - מציג הנכס הוא הבעלים או השוכר, ובמזרחי טפחות גם הקונה; בשניהם אין ביקור עצמאי.",
- "published": "2026-12-14 18:17"
+ "notes": "",
+ "published": "2026-12-29 23:44"
 }
